@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プロジェクト投稿 | Animass</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+      background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 120px;
+    }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .role-option {
+      background: #e3f2fd;
+      color: #1a73e8;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #90caf9;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-option.selected {
+      background: #1a73e8;
+      color: white;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.9rem;
+      background: #4a90e2;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #357abd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>プロジェクト投稿</h1>
+    <form id="projectForm">
+      <label for="title">プロジェクト名</label>
+      <input type="text" id="title" placeholder="例：短編アニメ『星に願いを』">
+
+      <label for="description">プロジェクト概要</label>
+      <textarea id="description" placeholder="作品のテーマや目指す世界観などを記入してください"></textarea>
+
+      <label>募集したい役割</label>
+      <div class="roles" id="roles">
+        <div class="role-option">作画</div>
+        <div class="role-option">脚本</div>
+        <div class="role-option">声優</div>
+        <div class="role-option">音楽</div>
+        <div class="role-option">編集</div>
+        <div class="role-option">プロデューサー</div>
+      </div>
+
+      <label for="deadline">募集締切日</label>
+      <input type="text" id="deadline" placeholder="例：2025-12-31">
+
+      <button type="submit">プロジェクトを投稿する</button>
+    </form>
+  </div>
+
+  <script>
+    // 役割選択トグル
+    const roles = document.querySelectorAll('.role-option');
+    roles.forEach(role => {
+      role.addEventListener('click', () => {
+        role.classList.toggle('selected');
+      });
+    });
+
+    // 投稿処理（MVP用）
+    document.getElementById('projectForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const desc = document.getElementById('description').value;
+      const selectedRoles = Array.from(document.querySelectorAll('.role-option.selected')).map(r => r.textContent);
+      const deadline = document.getElementById('deadline').value;
+
+      if (!title || !desc) {
+        alert('タイトルと概要は必須です。');
+        return;
+      }
+
+      console.log({
+        title,
+        desc,
+        selectedRoles,
+        deadline
+      });
+
+      alert('プロジェクトが投稿されました！');
+      this.reset();
+      roles.forEach(role => role.classList.remove('selected'));
+    });
+  </script>
+</body>
+</html>

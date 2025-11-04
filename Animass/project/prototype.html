@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animass Project Page</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <input type="text" id="search" placeholder="Search">
+    <button id="login-btn">ログイン</button>
+  </header>
+
+  <main>
+    <section class="project">
+      <div class="thumbnail"></div>
+      <div class="project-info">
+        <h2 class="title">プロジェクトタイトル</h2>
+        <p class="desc">プロジェクトの概要説明</p>
+        <p class="status">進捗：制作中</p>
+        <button class="support-btn">投稿する</button>
+      </div>
+    </section>
+
+    <section class="comments">
+      <textarea id="comment-input" placeholder="コメントを投稿する"></textarea>
+      <button id="comment-btn">コメント</button>
+      <div id="comment-list"></div>
+    </section>
+
+    <section class="chat">
+      <div class="messages" id="chat-box"></div>
+      <div class="chat-input">
+        <input type="text" id="message" placeholder="メッセージを入力する">
+        <button id="send-btn">送信</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

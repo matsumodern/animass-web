@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #6db3f2 0%, #1e69de 100%);
+  height: 100vh;
+}
+
+/* 背景の光粒子とキラキラ演出 */
+.background::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at top, rgba(255,255,255,0.25), transparent 70%),
+              url('https://www.transparenttextures.com/patterns/stardust.png');
+  background-size: cover;
+  z-index: -1;
+  animation: shimmer 10s infinite alternate;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+header {
+  text-align: center;
+  padding: 40px 0 10px;
+}
+
+.logo {
+  font-size: 2.4rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ログインカード */
+.login-container {
+  width: 90%;
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(to right, #fad0c4, #ff9a9e);
+}
+
+.signup-link {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.signup-link a {
+  color: #fff;
+  text-decoration: underline;
+  transition: opacity 0.3s;
+}
+
+.signup-link a:hover {
+  opacity: 0.8;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

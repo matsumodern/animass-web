@@ -1,0 +1,86 @@
+body {
+  font-family: "Hiragino Sans", sans-serif;
+  background: linear-gradient(160deg, #1c1d3a, #3a6fb6, #f7e3cf);
+  color: #fff;
+  margin: 0;
+}
+
+header {
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  padding: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.project-info {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.messages {
+  padding: 16px;
+  height: 350px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  background: rgba(255,255,255,0.15);
+  padding: 10px 12px;
+  border-radius: 10px;
+  max-width: 70%;
+}
+
+.my-message {
+  align-self: flex-end;
+  background: rgba(90,180,255,0.3);
+}
+
+.meta {
+  font-size: 12px;
+  opacity: 0.8;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  position: sticky;
+  bottom: 0;
+}
+
+input {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+button {
+  background: linear-gradient(120deg, #a0c8ff, #4f87ff);
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.badge {
+  background: #ff5b5b;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+
+.hidden {
+  display: none;
+}

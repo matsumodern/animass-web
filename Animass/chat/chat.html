@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Animass Chat Room</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Animass Project Chat</h1>
+  </header>
+
+  <main class="chat-room">
+    <section class="project-info">
+      <h2>プロジェクトタイトル：桜の記憶</h2>
+      <p>進捗：制作中｜目的：共創の熱量を高めるチャット空間</p>
+    </section>
+
+    <section class="messages" id="messages">
+      <div class="message">
+        <div class="meta">
+          <span class="author">アミ</span>
+          <span class="time">10:32</span>
+        </div>
+        <p>背景の構図、すごく良いですね！</p>
+      </div>
+      <div class="message my-message">
+        <div class="meta">
+          <span class="author">タカシ</span>
+          <span class="time">10:34</span>
+        </div>
+        <p>ありがとう！もう少し光の調整してみるね。</p>
+      </div>
+    </section>
+
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="メッセージを入力..." required>
+      <button type="submit">送信</button>
+      <span id="unread-badge" class="badge hidden">1</span>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

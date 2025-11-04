@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #6db3f2 0%, #1e69de 100%);
+  height: 100vh;
+}
+
+/* 背景の光粒子 */
+.background::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at top, rgba(255,255,255,0.3), transparent 70%);
+  background-size: cover;
+  z-index: -1;
+  animation: shimmer 10s infinite alternate;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.intro {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.intro h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.intro p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 60px;
+}
+
+.card {
+position: relative;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 30px;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+  text-decoration: none;
+  color: #fff;
+  overflow: hidden; /* 枠線アニメがはみ出さないように追加 */
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 1; /* 枠線エフェクトより上に表示されるように追加 */
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
